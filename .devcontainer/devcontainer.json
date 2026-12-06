@@ -1,4 +1,14 @@
 {
   "postStartCommand": "cd /workspaces/tunnel && (setsid nohup ./xray run -c config.json > /tmp/xray.log 2>&1 &) && sleep 1 && echo started",
-  "postAttachCommand": "cd /workspaces/tunnel && (setsid nohup ./xray run -c config.json > /tmp/xray.log 2>&1 &) && sleep 1 && echo started"
+  "postAttachCommand": "cd /workspaces/tunnel && (setsid nohup ./xray run -c config.json > /tmp/xray.log 2>&1 &) && sleep 1 && echo started",
+  "forwardPorts": [
+    8080
+  ],
+  "portsAttributes": {
+    "8080": {
+      "visibility": "public",
+      "label": "xray",
+      "onAutoForward": "silentIgnore"
+    }
+  }
 }
