@@ -1,0 +1,4 @@
+{
+  "postStartCommand": "cd /workspaces/tunnel && (setsid nohup ./xray run -c config.json > /tmp/xray.log 2>&1 &) && sleep 1 && echo started",
+  "postAttachCommand": "cd /workspaces/tunnel && (setsid nohup ./xray run -c config.json > /tmp/xray.log 2>&1 &) && sleep 1 && echo started"
+}
